@@ -2,11 +2,25 @@ from src.generators.elf_generator import ElfGenerator
 from src.services.name_service import NameService
 from src.services.statistics_service import StatisticsService
 from src.utils.exceptions import NameSpaceExhausted
+from src.generators.generator_factory import GeneratorFactory
 
 
 def run_menu():
 
-    generator = ElfGenerator()
+    print("\nSelect Race")
+    print("1. Elf")
+    print("2. Dwarf")
+    print("3. Orc")
+    print("4. Human")
+
+    race_choice = input(
+    "Choose race: ")
+
+    generator = GeneratorFactory.create_generator(race_choice)
+
+    if not generator:
+        print("Invalid race choice.")
+        return
 
     service = NameService(generator)
 
