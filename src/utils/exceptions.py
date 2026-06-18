@@ -1,0 +1,2 @@
+class NameSpaceExhausted(Exception):
+    pass
