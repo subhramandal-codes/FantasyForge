@@ -6,12 +6,16 @@ from src.utils.exceptions import NameSpaceExhausted
 class NameService:
 
     def __init__(self, generator):
+
         self.generator = generator
-        self.uniqueness_checker = UniquenessChecker()
+
+        self.uniqueness_checker = UniquenessChecker(
+            generator.storage_file
+        )
 
         self.stats_service = StatisticsService(
-            "data/syllables/elf.json",
-            "data/generated/names.json"
+            generator.file_path,
+            generator.storage_file
         )
 
     def generate_unique_name(self):
@@ -27,3 +31,6 @@ class NameService:
 
             if self.uniqueness_checker.is_unique(character.name):
                 return character
+
+    def get_statistics(self):
+        return self.stats_service.calculate_stats()

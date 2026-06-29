@@ -7,5 +7,6 @@ class DwarfGenerator(BaseGenerator):
 
         super().__init__(
             "Dwarf",
-            "data/syllables/dwarf.json"
+            "data/syllables/dwarf.json",
+            "data/generated/dwarf_names.json"
         )

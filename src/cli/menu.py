@@ -1,33 +1,27 @@
-from src.generators.elf_generator import ElfGenerator
 from src.services.name_service import NameService
-from src.services.statistics_service import StatisticsService
 from src.utils.exceptions import NameSpaceExhausted
 from src.generators.generator_factory import GeneratorFactory
 
 
-def run_menu():
+def get_race_choice():
 
-    print("\nSelect Race")
-    print("1. Elf")
-    print("2. Dwarf")
-    print("3. Orc")
-    print("4. Human")
+    while True:
 
-    race_choice = input(
-    "Choose race: ")
+        print("\nSelect Race")
+        print("1. Elf")
+        print("2. Dwarf")
+        print("3. Orc")
+        print("4. Human")
 
-    generator = GeneratorFactory.create_generator(race_choice)
+        choice = input("Choose race: ").strip()
 
-    if not generator:
-        print("Invalid race choice.")
-        return
+        if choice in ("1", "2", "3", "4"):
+            return choice
 
-    service = NameService(generator)
+        print("Invalid choice. Please enter a number between 1 and 4.\n")
 
-    stats_service = StatisticsService(
-        "data/syllables/elf.json",
-        "data/generated/names.json"
-    )
+
+def get_menu_choice():
 
     while True:
 
@@ -39,12 +33,51 @@ def run_menu():
         print("2. View Statistics")
         print("3. Exit")
 
-        choice = input("\nChoose an option: ")
+        choice = input("\nChoose an option: ").strip()
+
+        if choice in ("1", "2", "3"):
+            return choice
+
+        print("Invalid menu option. Please enter 1, 2 or 3.\n")
+
+
+def get_positive_integer(prompt):
+
+    while True:
+
+        user_input = input(prompt).strip()
+
+        try:
+
+            value = int(user_input)
+
+            if value <= 0:
+                print("Please enter a positive whole number.\n")
+                continue
+
+            return value
+
+        except ValueError:
+
+            print("Invalid input. Please enter a positive whole number.\n")
+
+
+def run_menu():
+
+    race_choice = get_race_choice()
+
+    generator = GeneratorFactory.create_generator(race_choice)
+
+    service = NameService(generator)
+
+    while True:
+
+        choice = get_menu_choice()
 
         if choice == "1":
 
-            count = int(
-                input("How many names to generate? ")
+            count = get_positive_integer(
+                "How many names to generate? "
             )
 
             print("\nGenerated Names")
@@ -54,20 +87,17 @@ def run_menu():
 
                 for _ in range(count):
 
-                    character = (
-                        service.generate_unique_name()
-                    )
+                    character = service.generate_unique_name()
 
                     print(character)
 
             except NameSpaceExhausted as e:
+
                 print(e)
 
         elif choice == "2":
 
-            stats = (
-                stats_service.calculate_stats()
-            )
+            stats = service.get_statistics()
 
             print("\nStatistics")
             print("-" * 20)
@@ -79,7 +109,3 @@ def run_menu():
 
             print("Goodbye!")
             break
-
-        else:
-
-            print("Invalid option.")

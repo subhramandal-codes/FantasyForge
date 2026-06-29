@@ -7,5 +7,6 @@ class HumanGenerator(BaseGenerator):
 
         super().__init__(
             "Human",
-            "data/syllables/human.json"
+            "data/syllables/human.json",
+            "data/generated/human_names.json"
         )

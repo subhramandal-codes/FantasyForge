@@ -7,5 +7,6 @@ class OrcGenerator(BaseGenerator):
 
         super().__init__(
             "Orc",
-            "data/syllables/orc.json"
+            "data/syllables/orc.json",
+            "data/generated/orc_names.json"
         )

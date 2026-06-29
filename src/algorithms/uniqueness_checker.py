@@ -3,10 +3,10 @@ from src.storage.file_manager import FileManager
 
 class UniquenessChecker:
 
-    def __init__(self):
+    def __init__(self,storage_file):
 
         self.file_manager = FileManager(
-            "data/generated/names.json"
+            storage_file
         )
 
         stored_names = self.file_manager.load_names()
