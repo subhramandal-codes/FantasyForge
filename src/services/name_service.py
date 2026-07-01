@@ -1,6 +1,7 @@
 from src.algorithms.uniqueness_checker import UniquenessChecker
 from src.services.statistics_service import StatisticsService
 from src.utils.exceptions import NameSpaceExhausted
+from src.storage.file_manager import FileManager
 
 
 class NameService:
@@ -9,13 +10,17 @@ class NameService:
 
         self.generator = generator
 
-        self.uniqueness_checker = UniquenessChecker(
+        repository = FileManager(
             generator.storage_file
+        )
+
+        self.uniqueness_checker = UniquenessChecker(
+            repository      
         )
 
         self.stats_service = StatisticsService(
             generator.file_path,
-            generator.storage_file
+            repository
         )
 
     def generate_unique_name(self):

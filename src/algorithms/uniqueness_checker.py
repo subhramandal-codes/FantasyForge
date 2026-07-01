@@ -1,15 +1,10 @@
-from src.storage.file_manager import FileManager
-
-
 class UniquenessChecker:
 
-    def __init__(self,storage_file):
+    def __init__(self, repository):
 
-        self.file_manager = FileManager(
-            storage_file
-        )
+        self.repository = repository
 
-        stored_names = self.file_manager.load_names()
+        stored_names = self.repository.load_names()
 
         self.generated_names = set(stored_names)
 
@@ -20,8 +15,8 @@ class UniquenessChecker:
 
         self.generated_names.add(name)
 
-        self.file_manager.save_names(
-            list(self.generated_names)
+        self.repository.save_names(
+            sorted(self.generated_names)
         )
 
         return True

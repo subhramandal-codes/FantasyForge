@@ -3,10 +3,10 @@ import json
 
 class StatisticsService:
 
-    def __init__(self, syllable_file, names_file):
+    def __init__(self, syllable_file, repository):
 
         self.syllable_file = syllable_file
-        self.names_file = names_file
+        self.repository = repository
 
 
     
@@ -15,8 +15,7 @@ class StatisticsService:
         with open(self.syllable_file, "r") as file:
             syllables = json.load(file)
 
-        with open(self.names_file, "r") as file:
-            generated_names = json.load(file)
+        generated_names = self.repository.load_names()
 
         total_possible = (
             len(syllables["prefixes"])
